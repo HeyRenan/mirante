@@ -1,9 +1,9 @@
 {
-  "name": "heyrenan/agentry",
+  "name": "heyrenan/mirante",
   "description": "Serve clean Markdown (Accept: text/markdown, .md), /llms.txt, and Content-Signal headers to AI agents — zero dependencies, cache-tested.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
-  "homepage": "https://github.com/HeyRenan/agentry",
+  "homepage": "https://github.com/HeyRenan/mirante",
   "keywords": [
     "wordpress",
     "wordpress-plugin",
@@ -19,8 +19,8 @@
     }
   ],
   "support": {
-    "issues": "https://github.com/HeyRenan/agentry/issues",
-    "source": "https://github.com/HeyRenan/agentry"
+    "issues": "https://github.com/HeyRenan/mirante/issues",
+    "source": "https://github.com/HeyRenan/mirante"
   },
   "require": {
     "php": ">=8.1"

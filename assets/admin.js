@@ -1,26 +1,26 @@
 (() => {
-  function initAgentryAdmin() {
-    const form = document.getElementById('agentry-form');
-    const previewRoot = document.getElementById('agentry_preview_root');
+  function initMiranteAdmin() {
+    const form = document.getElementById('mirante-form');
+    const previewRoot = document.getElementById('mirante_preview_root');
     if (!form || !previewRoot) {
       return;
     }
 
-    const tokenCountEl = document.getElementById('agentry_inspector_tokens');
-    const savingsPillEl = document.getElementById('agentry_inspector_savings');
-    const llmsStatusBadgeEl = document.getElementById('agentry_llms_status_badge');
-    const masterToggle = form.querySelector('.agentry-master-toggle');
-    const statusLabel = document.getElementById('agentry_status_label');
-    const signalPreview = document.getElementById('agentry_signal_preview');
-    const mdCode = document.getElementById('agentry_preview_md_code');
-    const postSelect = document.getElementById('agentry_preview_post_select');
-    const mdOpenLink = document.getElementById('agentry_preview_md_open');
-    const llmsSelect = document.getElementById('agentry_preview_llms_select');
-    const llmsOpenLink = document.getElementById('agentry_preview_llms_open');
-    const llmsCode = document.getElementById('agentry_preview_llms_code');
-    const runSelfTestBtn = document.getElementById('agentry_run_selftest');
-    const selfTestResults = document.getElementById('agentry_selftest_results');
-    const healthNavBadge = document.getElementById('agentry_nav_health_badge');
+    const tokenCountEl = document.getElementById('mirante_inspector_tokens');
+    const savingsPillEl = document.getElementById('mirante_inspector_savings');
+    const llmsStatusBadgeEl = document.getElementById('mirante_llms_status_badge');
+    const masterToggle = form.querySelector('.mirante-master-toggle');
+    const statusLabel = document.getElementById('mirante_status_label');
+    const signalPreview = document.getElementById('mirante_signal_preview');
+    const mdCode = document.getElementById('mirante_preview_md_code');
+    const postSelect = document.getElementById('mirante_preview_post_select');
+    const mdOpenLink = document.getElementById('mirante_preview_md_open');
+    const llmsSelect = document.getElementById('mirante_preview_llms_select');
+    const llmsOpenLink = document.getElementById('mirante_preview_llms_open');
+    const llmsCode = document.getElementById('mirante_preview_llms_code');
+    const runSelfTestBtn = document.getElementById('mirante_run_selftest');
+    const selfTestResults = document.getElementById('mirante_selftest_results');
+    const healthNavBadge = document.getElementById('mirante_nav_health_badge');
     const dirtyIndicators = document.querySelectorAll('[data-dirty-indicator]');
 
     const isChecked = (id) => Boolean(document.getElementById(id)?.checked);
@@ -31,20 +31,20 @@
       }
     };
     const signalValue = (key, fallback = 'no') => {
-      const el = document.getElementById(`agentry_${key}`);
+      const el = document.getElementById(`mirante_${key}`);
       return el ? (el.checked ? 'yes' : 'no') : fallback;
     };
     const setSignalValue = (key, value) => {
-      const el = document.getElementById(`agentry_${key}`);
+      const el = document.getElementById(`mirante_${key}`);
       if (el) {
         el.checked = value === 'yes';
       }
     };
 
     // Top-level navigation tabs
-    const navTabs = Array.from(document.querySelectorAll('.agentry-nav__tab'));
+    const navTabs = Array.from(document.querySelectorAll('.mirante-nav__tab'));
     const navPanels = Array.from(document.querySelectorAll('[data-nav-panel]'));
-    const NAV_STORAGE_KEY = 'agentry_active_nav';
+    const NAV_STORAGE_KEY = 'mirante_active_nav';
 
     function activateNav(target, persist = true) {
       if (!target || !navPanels.some((p) => p.getAttribute('data-nav-panel') === target)) {
@@ -97,17 +97,17 @@
     function buildLlmsPreview() {
       const isFullPreview = llmsSelect?.value === 'full';
       if (isFullPreview) {
-        if (!isChecked('agentry_enabled') || !isChecked('agentry_llms_full_enabled')) {
+        if (!isChecked('mirante_enabled') || !isChecked('mirante_llms_full_enabled')) {
           return '# /llms-full.txt is currently disabled.';
         }
         return previewRoot.dataset.llmsFull || '';
       }
-      if (!isChecked('agentry_enabled') || !isChecked('agentry_llms_txt_enabled')) {
+      if (!isChecked('mirante_enabled') || !isChecked('mirante_llms_txt_enabled')) {
         return '# /llms.txt is currently disabled.';
       }
       const siteName = previewRoot.dataset.siteName || 'WordPress Site';
       const siteDesc = previewRoot.dataset.siteDesc || '';
-      const customIntro = (document.getElementById('agentry_llms_intro')?.value || '').trim();
+      const customIntro = (document.getElementById('mirante_llms_intro')?.value || '').trim();
       const intro = customIntro || siteDesc;
       const homeUrl = (previewRoot.dataset.homeUrl || 'https://example.com/').replace(/\/+$/, '');
       const sitemapUrl = (previewRoot.dataset.sitemapUrl || '').trim();
@@ -132,13 +132,13 @@
         }
       });
 
-      const extraMarkdown = (document.getElementById('agentry_llms_extra_markdown')?.value || '').trim();
+      const extraMarkdown = (document.getElementById('mirante_llms_extra_markdown')?.value || '').trim();
       if (extraMarkdown) {
         lines.push('', extraMarkdown);
       }
 
       lines.push('', '## Optional', '', `- [Site Homepage](${homeUrl}/)`);
-      if (isChecked('agentry_llms_full_enabled')) {
+      if (isChecked('mirante_llms_full_enabled')) {
         lines.push(`- [Full Content Archive](${homeUrl}/llms-full.txt)`);
       }
       if (sitemapUrl) {
@@ -149,10 +149,10 @@
     }
 
     function syncDependentState() {
-      const enabled = isChecked('agentry_enabled');
-      const mdEnabled = isChecked('agentry_markdown_enabled');
-      const llmsEnabled = isChecked('agentry_llms_txt_enabled');
-      const signalsEnabled = isChecked('agentry_content_signal_enabled');
+      const enabled = isChecked('mirante_enabled');
+      const mdEnabled = isChecked('mirante_markdown_enabled');
+      const llmsEnabled = isChecked('mirante_llms_txt_enabled');
+      const signalsEnabled = isChecked('mirante_content_signal_enabled');
 
       document.querySelector('[data-dependent-group="enabled"]')?.classList.toggle('is-disabled', !enabled);
       document.querySelector('[data-dependent-group="markdown"]')?.classList.toggle('is-disabled', !mdEnabled);
@@ -181,11 +181,11 @@
     }
 
     function updateMetrics(approxTokens) {
-      const enabled = isChecked('agentry_enabled');
+      const enabled = isChecked('mirante_enabled');
       const offLabel = previewRoot.dataset.labelOff || 'Off';
       const okLabel = previewRoot.dataset.labelOk || '200 OK';
       const savings = Number(previewRoot.dataset.mdSavings || 0);
-      const mdActive = enabled && isChecked('agentry_markdown_enabled');
+      const mdActive = enabled && isChecked('mirante_markdown_enabled');
 
       if (tokenCountEl) {
         tokenCountEl.textContent = mdActive ? `${approxTokens} tokens` : offLabel;
@@ -199,7 +199,7 @@
         }
       }
       const isFullPreview = llmsSelect?.value === 'full';
-      const llmsActive = enabled && (isFullPreview ? isChecked('agentry_llms_full_enabled') : isChecked('agentry_llms_txt_enabled'));
+      const llmsActive = enabled && (isFullPreview ? isChecked('mirante_llms_full_enabled') : isChecked('mirante_llms_txt_enabled'));
       if (llmsStatusBadgeEl) {
         llmsStatusBadgeEl.textContent = llmsActive ? okLabel : offLabel;
       }
@@ -210,9 +210,9 @@
     }
 
     function updatePreview() {
-      const enabled = isChecked('agentry_enabled');
-      const mdEnabled = enabled && isChecked('agentry_markdown_enabled');
-      const withFm = isChecked('agentry_include_frontmatter');
+      const enabled = isChecked('mirante_enabled');
+      const mdEnabled = enabled && isChecked('mirante_markdown_enabled');
+      const withFm = isChecked('mirante_include_frontmatter');
 
       let approx = 0;
       if (mdCode) {
@@ -258,7 +258,7 @@
       }
 
       const summary = document.createElement('div');
-      summary.className = 'agentry-health-summary';
+      summary.className = 'mirante-health-summary';
       const verdictEl = document.createElement('span');
       verdictEl.textContent = verdict;
       const scoreEl = document.createElement('span');
@@ -267,34 +267,34 @@
       selfTestResults.appendChild(summary);
 
       const list = document.createElement('ul');
-      list.className = 'agentry-health-list';
+      list.className = 'mirante-health-list';
 
       (data.checks || []).forEach((check) => {
         const status = check.status || 'warn';
         const row = document.createElement('li');
-        row.className = 'agentry-health-row';
+        row.className = 'mirante-health-row';
 
         const top = document.createElement('div');
-        top.className = 'agentry-health-row__top';
+        top.className = 'mirante-health-row__top';
         const title = document.createElement('span');
-        title.className = 'agentry-health-row__title';
+        title.className = 'mirante-health-row__title';
         title.textContent = check.label || check.id;
         const tag = document.createElement('span');
-        tag.className = `agentry-status-tag agentry-status-tag--${status}`;
+        tag.className = `mirante-status-tag mirante-status-tag--${status}`;
         tag.textContent = statusTagLabel(status);
         top.append(title, tag);
         row.appendChild(top);
 
         if (check.detail) {
           const detail = document.createElement('p');
-          detail.className = 'agentry-health-row__detail';
+          detail.className = 'mirante-health-row__detail';
           detail.textContent = check.detail;
           row.appendChild(detail);
         }
 
         if (check.fix) {
           const fix = document.createElement('p');
-          fix.className = 'agentry-health-row__fix';
+          fix.className = 'mirante-health-row__fix';
           fix.textContent = check.fix;
           row.appendChild(fix);
         }
@@ -309,14 +309,14 @@
       if (!selfTestResults) {
         return;
       }
-      const triggerBtns = document.querySelectorAll('#agentry_run_selftest, [data-run-selftest]');
+      const triggerBtns = document.querySelectorAll('#mirante_run_selftest, [data-run-selftest]');
       triggerBtns.forEach((btn) => {
         btn.disabled = true;
       });
 
       selfTestResults.textContent = '';
       const loadingBox = document.createElement('div');
-      loadingBox.className = 'agentry-health-empty';
+      loadingBox.className = 'mirante-health-empty';
       const loadingText = document.createElement('p');
       loadingText.textContent = previewRoot.dataset.msgRunning || 'Running loopback checks...';
       loadingBox.appendChild(loadingText);
@@ -324,7 +324,7 @@
 
       try {
         const body = new URLSearchParams({
-          action: previewRoot.dataset.ajaxAction || 'agentry_selftest',
+          action: previewRoot.dataset.ajaxAction || 'mirante_selftest',
           nonce: previewRoot.dataset.ajaxNonce || '',
         });
         const res = await fetch(previewRoot.dataset.ajaxUrl || '', {
@@ -341,7 +341,7 @@
       } catch (err) {
         selfTestResults.textContent = '';
         const errWrap = document.createElement('div');
-        errWrap.className = 'agentry-health-empty';
+        errWrap.className = 'mirante-health-empty';
         const errMsg = document.createElement('p');
         errMsg.textContent = err instanceof Error ? err.message : 'Self-test failed.';
         errWrap.appendChild(errMsg);
@@ -396,9 +396,9 @@
           const cb = form.querySelector(`input[type="checkbox"][name$="[${k}]"]`);
           if (cb) settings[k] = cb.checked;
         });
-        settings.llms_intro = document.getElementById('agentry_llms_intro')?.value || '';
-        settings.llms_max_items = Number(document.getElementById('agentry_llms_max_items')?.value || 50);
-        settings.cache_ttl = Number(document.getElementById('agentry_cache_ttl')?.value || 3600);
+        settings.llms_intro = document.getElementById('mirante_llms_intro')?.value || '';
+        settings.llms_max_items = Number(document.getElementById('mirante_llms_max_items')?.value || 50);
+        settings.cache_ttl = Number(document.getElementById('mirante_cache_ttl')?.value || 3600);
         settings.signal_ai_train = signalValue('signal_ai_train', 'no');
         settings.signal_search = signalValue('signal_search', 'yes');
         settings.signal_ai_input = signalValue('signal_ai_input', 'yes');
@@ -408,10 +408,10 @@
         settings.llms_taxonomies = Array.from(
           form.querySelectorAll('input[type="checkbox"][name$="[llms_taxonomies][]"]:checked')
         ).map((el) => el.value);
-        settings.llms_extra_markdown = document.getElementById('agentry_llms_extra_markdown')?.value || '';
+        settings.llms_extra_markdown = document.getElementById('mirante_llms_extra_markdown')?.value || '';
 
         const payload = {
-          plugin: 'agentry',
+          plugin: 'mirante',
           version: transferWrap.getAttribute('data-version') || '1.1.4',
           settings,
         };
@@ -419,7 +419,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'agentry-settings.json';
+        a.download = 'mirante-settings.json';
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -432,11 +432,11 @@
       fileInput?.addEventListener('change', async () => {
         const file = fileInput.files?.[0];
         if (!file) return;
-        const invalidMsg = transferWrap.getAttribute('data-msg-invalid') || 'Invalid Agentry JSON file.';
+        const invalidMsg = transferWrap.getAttribute('data-msg-invalid') || 'Invalid Mirante JSON file.';
 
         try {
           const parsed = JSON.parse(await file.text());
-          if (parsed && typeof parsed === 'object' && typeof parsed.plugin === 'string' && parsed.plugin !== 'agentry') {
+          if (parsed && typeof parsed === 'object' && typeof parsed.plugin === 'string' && parsed.plugin !== 'mirante') {
             showStatus(invalidMsg, true);
             return;
           }
@@ -450,14 +450,14 @@
               setChecked(k, candidate[k]);
             }
           });
-          if (typeof candidate.llms_intro === 'string' && document.getElementById('agentry_llms_intro')) {
-            document.getElementById('agentry_llms_intro').value = candidate.llms_intro.slice(0, 500);
+          if (typeof candidate.llms_intro === 'string' && document.getElementById('mirante_llms_intro')) {
+            document.getElementById('mirante_llms_intro').value = candidate.llms_intro.slice(0, 500);
           }
-          if (typeof candidate.llms_max_items === 'number' && document.getElementById('agentry_llms_max_items')) {
-            document.getElementById('agentry_llms_max_items').value = String(Math.max(5, Math.min(200, Math.round(candidate.llms_max_items))));
+          if (typeof candidate.llms_max_items === 'number' && document.getElementById('mirante_llms_max_items')) {
+            document.getElementById('mirante_llms_max_items').value = String(Math.max(5, Math.min(200, Math.round(candidate.llms_max_items))));
           }
-          if (typeof candidate.cache_ttl === 'number' && document.getElementById('agentry_cache_ttl')) {
-            document.getElementById('agentry_cache_ttl').value = String(Math.max(0, Math.min(86400, Math.round(candidate.cache_ttl))));
+          if (typeof candidate.cache_ttl === 'number' && document.getElementById('mirante_cache_ttl')) {
+            document.getElementById('mirante_cache_ttl').value = String(Math.max(0, Math.min(86400, Math.round(candidate.cache_ttl))));
           }
           ['signal_ai_train', 'signal_search', 'signal_ai_input'].forEach((k) => {
             if (candidate[k] === 'yes' || candidate[k] === 'no') {
@@ -476,8 +476,8 @@
               cb.checked = selectedTax.has(cb.value);
             });
           }
-          if (typeof candidate.llms_extra_markdown === 'string' && document.getElementById('agentry_llms_extra_markdown')) {
-            document.getElementById('agentry_llms_extra_markdown').value = candidate.llms_extra_markdown.slice(0, 4000);
+          if (typeof candidate.llms_extra_markdown === 'string' && document.getElementById('mirante_llms_extra_markdown')) {
+            document.getElementById('mirante_llms_extra_markdown').value = candidate.llms_extra_markdown.slice(0, 4000);
           }
           updatePreview();
           dirtyIndicators.forEach((el) => {
@@ -507,7 +507,7 @@
     };
 
     form.addEventListener('input', (event) => {
-      if (event.target instanceof Element && event.target.closest('#agentry_preview_root [id^="agentry_preview_"]')) {
+      if (event.target instanceof Element && event.target.closest('#mirante_preview_root [id^="mirante_preview_"]')) {
         return;
       }
       markDirty();
@@ -516,8 +516,8 @@
     form.addEventListener('change', (event) => {
       if (
         event.target instanceof Element
-        && (event.target.id === 'agentry_preview_post_select'
-          || event.target.id === 'agentry_preview_llms_select')
+        && (event.target.id === 'mirante_preview_post_select'
+          || event.target.id === 'mirante_preview_llms_select')
       ) {
         return;
       }
@@ -629,8 +629,8 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAgentryAdmin, { once: true });
+    document.addEventListener('DOMContentLoaded', initMiranteAdmin, { once: true });
   } else {
-    initAgentryAdmin();
+    initMiranteAdmin();
   }
 })();

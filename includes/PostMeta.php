@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Agentry;
+namespace Mirante;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -10,8 +10,8 @@ if (!defined('ABSPATH')) {
 
 final class PostMeta
 {
-    private const NONCE_ACTION = 'agentry_post_meta_save';
-    private const NONCE_NAME = 'agentry_post_meta_nonce';
+    private const NONCE_ACTION = 'mirante_post_meta_save';
+    private const NONCE_NAME = 'mirante_post_meta_nonce';
 
     public function register(): void
     {
@@ -37,7 +37,7 @@ final class PostMeta
         $postTypes = is_array($options['post_types'] ?? null) ? $options['post_types'] : ['post', 'page'];
 
         foreach ($postTypes as $postType) {
-            register_post_meta($postType, '_agentry_exclude', [
+            register_post_meta($postType, '_mirante_exclude', [
                 'type'              => 'string',
                 'single'            => true,
                 'default'           => '',
@@ -83,12 +83,12 @@ final class PostMeta
 
         $this->enqueueEditorCss();
 
-        $jsPath = AGENTRY_DIR . 'assets/editor.js';
-        $jsVer = AGENTRY_VERSION . '.' . (file_exists($jsPath) ? (string) filemtime($jsPath) : '0');
+        $jsPath = MIRANTE_DIR . 'assets/editor.js';
+        $jsVer = MIRANTE_VERSION . '.' . (file_exists($jsPath) ? (string) filemtime($jsPath) : '0');
 
         wp_enqueue_script(
-            'agentry-editor',
-            AGENTRY_URL . 'assets/editor.js',
+            'mirante-editor',
+            MIRANTE_URL . 'assets/editor.js',
             ['wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-i18n'],
             $jsVer,
             true
@@ -116,8 +116,8 @@ final class PostMeta
         ];
 
         wp_add_inline_script(
-            'agentry-editor',
-            'window.agentryEditor = ' . wp_json_encode($config) . ';',
+            'mirante-editor',
+            'window.miranteEditor = ' . wp_json_encode($config) . ';',
             'before'
         );
     }
@@ -170,10 +170,10 @@ final class PostMeta
             return $actions;
         }
 
-        $actions['agentry_md'] = sprintf(
+        $actions['mirante_md'] = sprintf(
             '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
             esc_url($mdUrl),
-            esc_html__('Markdown', 'agentry')
+            esc_html__('Markdown', 'mirante')
         );
 
         return $actions;
@@ -190,8 +190,8 @@ final class PostMeta
         foreach ($postTypes as $postType) {
             $supportsCustomFields = function_exists('post_type_supports') && post_type_supports($postType, 'custom-fields');
             add_meta_box(
-                'agentry-meta',
-                __('Agentry', 'agentry'),
+                'mirante-meta',
+                __('Mirante', 'mirante'),
                 [$this, 'renderMetaBox'],
                 $postType,
                 'side',
@@ -204,7 +204,7 @@ final class PostMeta
     public function renderMetaBox(\WP_Post $post): void
     {
         wp_nonce_field(self::NONCE_ACTION, self::NONCE_NAME);
-        $excluded = get_post_meta((int) $post->ID, '_agentry_exclude', true) === '1';
+        $excluded = get_post_meta((int) $post->ID, '_mirante_exclude', true) === '1';
         $options = Options::get();
         $labels = $this->editorLabels();
         $seoNoindex = !empty($options['respect_noindex']) && Options::hasSeoNoindex((int) $post->ID);
@@ -230,25 +230,25 @@ final class PostMeta
             ? $this->markdownUrlForPost($post, $options)
             : '';
         ?>
-        <div class="agentry-meta-box">
-            <div class="agentry-editor-status">
-                <span class="agentry-editor-status__state">
-                    <span class="agentry-editor-dot is-<?php echo esc_attr($statusTone); ?>" aria-hidden="true"></span>
+        <div class="mirante-meta-box">
+            <div class="mirante-editor-status">
+                <span class="mirante-editor-status__state">
+                    <span class="mirante-editor-dot is-<?php echo esc_attr($statusTone); ?>" aria-hidden="true"></span>
                     <span><?php echo esc_html($statusText); ?></span>
                 </span>
             </div>
 
-            <label class="agentry-meta-toggle">
-                <input type="checkbox" name="agentry_exclude" value="1" <?php checked($excluded, true); ?>>
+            <label class="mirante-meta-toggle">
+                <input type="checkbox" name="mirante_exclude" value="1" <?php checked($excluded, true); ?>>
                 <span>
                     <strong><?php echo esc_html($labels['toggleLabel']); ?></strong>
-                    <span class="agentry-meta-toggle__help"><?php echo esc_html($labels['toggleHelp']); ?></span>
+                    <span class="mirante-meta-toggle__help"><?php echo esc_html($labels['toggleHelp']); ?></span>
                 </span>
             </label>
 
             <?php if ($mdUrl !== '') : ?>
-                <div class="agentry-editor-actions">
-                    <a class="agentry-editor-btn" href="<?php echo esc_url($mdUrl); ?>" target="_blank" rel="noopener noreferrer">
+                <div class="mirante-editor-actions">
+                    <a class="mirante-editor-btn" href="<?php echo esc_url($mdUrl); ?>" target="_blank" rel="noopener noreferrer">
                         <?php echo esc_html($labels['viewMarkdown']); ?>
                     </a>
                 </div>
@@ -279,15 +279,15 @@ final class PostMeta
             return;
         }
 
-        $newExcluded = isset($_POST['agentry_exclude'])
-            && is_string($_POST['agentry_exclude'])
-            && sanitize_text_field(wp_unslash($_POST['agentry_exclude'])) === '1';
-        $prevExcluded = get_post_meta($postId, '_agentry_exclude', true) === '1';
+        $newExcluded = isset($_POST['mirante_exclude'])
+            && is_string($_POST['mirante_exclude'])
+            && sanitize_text_field(wp_unslash($_POST['mirante_exclude'])) === '1';
+        $prevExcluded = get_post_meta($postId, '_mirante_exclude', true) === '1';
 
         if ($newExcluded) {
-            update_post_meta($postId, '_agentry_exclude', '1');
+            update_post_meta($postId, '_mirante_exclude', '1');
         } else {
-            delete_post_meta($postId, '_agentry_exclude');
+            delete_post_meta($postId, '_mirante_exclude');
         }
 
         if ($newExcluded !== $prevExcluded) {
@@ -297,10 +297,10 @@ final class PostMeta
 
     private function enqueueEditorCss(): void
     {
-        $cssPath = AGENTRY_DIR . 'assets/editor.css';
-        $cssVer = AGENTRY_VERSION . '.' . (file_exists($cssPath) ? (string) filemtime($cssPath) : '0');
+        $cssPath = MIRANTE_DIR . 'assets/editor.css';
+        $cssVer = MIRANTE_VERSION . '.' . (file_exists($cssPath) ? (string) filemtime($cssPath) : '0');
 
-        wp_enqueue_style('agentry-editor', AGENTRY_URL . 'assets/editor.css', [], $cssVer);
+        wp_enqueue_style('mirante-editor', MIRANTE_URL . 'assets/editor.css', [], $cssVer);
     }
 
     private function currentEditingPost(): ?\WP_Post
@@ -343,19 +343,19 @@ final class PostMeta
     private function editorLabels(): array
     {
         return [
-            'panelTitle'      => __('Agentry', 'agentry'),
-            'statusExposed'   => __('Exposed as Markdown', 'agentry'),
-            'statusExcluded'  => __('Excluded by post', 'agentry'),
-            'statusDraft'     => __('Not published', 'agentry'),
-            'statusNoindex'   => __('Excluded (SEO noindex)', 'agentry'),
-            'statusProtected' => __('Excluded (password)', 'agentry'),
-            'statusDisabled'  => __('Markdown disabled', 'agentry'),
-            'toggleLabel'     => __('Exclude from Markdown & /llms.txt', 'agentry'),
-            'toggleHelp'      => __('Hide this entry from AI endpoints and the site index.', 'agentry'),
-            'viewMarkdown'    => __('View Markdown', 'agentry'),
-            'copyUrl'         => __('Copy .md URL', 'agentry'),
-            'copied'          => __('Copied', 'agentry'),
-            'tokensSuffix'    => __('tokens', 'agentry'),
+            'panelTitle'      => __('Mirante', 'mirante'),
+            'statusExposed'   => __('Exposed as Markdown', 'mirante'),
+            'statusExcluded'  => __('Excluded by post', 'mirante'),
+            'statusDraft'     => __('Not published', 'mirante'),
+            'statusNoindex'   => __('Excluded (SEO noindex)', 'mirante'),
+            'statusProtected' => __('Excluded (password)', 'mirante'),
+            'statusDisabled'  => __('Markdown disabled', 'mirante'),
+            'toggleLabel'     => __('Exclude from Markdown & /llms.txt', 'mirante'),
+            'toggleHelp'      => __('Hide this entry from AI endpoints and the site index.', 'mirante'),
+            'viewMarkdown'    => __('View Markdown', 'mirante'),
+            'copyUrl'         => __('Copy .md URL', 'mirante'),
+            'copied'          => __('Copied', 'mirante'),
+            'tokensSuffix'    => __('tokens', 'mirante'),
         ];
     }
 }

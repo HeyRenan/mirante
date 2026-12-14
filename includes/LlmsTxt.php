@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Agentry;
+namespace Mirante;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -177,7 +177,7 @@ final class LlmsTxt
         $lines[] = '';
 
         $output = trim(implode("\n", $lines)) . "\n";
-        $filtered = apply_filters('agentry_llms_txt', $output, $options);
+        $filtered = apply_filters('mirante_llms_txt', $output, $options);
 
         return is_string($filtered) ? $filtered : $output;
     }
@@ -205,7 +205,7 @@ final class LlmsTxt
         }
 
         $output = implode("\n\n---\n\n", $chunks) . "\n";
-        $filtered = apply_filters('agentry_llms_full_txt', $output, $options);
+        $filtered = apply_filters('mirante_llms_full_txt', $output, $options);
 
         return is_string($filtered) ? $filtered : $output;
     }
@@ -333,7 +333,7 @@ final class LlmsTxt
             $url = $base . '/wp-sitemap.xml';
         }
 
-        $filtered = apply_filters('agentry_sitemap_url', $url, $homeUrl);
+        $filtered = apply_filters('mirante_sitemap_url', $url, $homeUrl);
 
         return is_string($filtered) ? trim($filtered) : $url;
     }
@@ -493,7 +493,7 @@ final class LlmsTxt
         if (Options::etagMatches($etag, Options::serverString('HTTP_IF_NONE_MATCH', ''))) {
             status_header(304);
             header('ETag: ' . $etag);
-            header('X-Agentry: 1');
+            header('X-Mirante: 1');
             header('X-Robots-Tag: noindex', true);
             header('Cache-Control: ' . $cacheControl, true);
             exit;
@@ -503,7 +503,7 @@ final class LlmsTxt
         status_header(200);
         header('Content-Type: text/markdown; charset=utf-8');
         header('X-Markdown-Tokens: ' . $tokens);
-        header('X-Agentry: 1');
+        header('X-Mirante: 1');
         header('ETag: ' . $etag);
         header('X-Robots-Tag: noindex', true);
         header('Cache-Control: ' . $cacheControl, true);

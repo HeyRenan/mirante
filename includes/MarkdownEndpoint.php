@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Agentry;
+namespace Mirante;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -26,9 +26,9 @@ final class MarkdownEndpoint
         add_action('created_term', [Options::class, 'invalidateArchiveCache']);
         add_action('edited_term', [Options::class, 'invalidateArchiveCache']);
         add_action('delete_term', [Options::class, 'invalidateArchiveCache']);
-        add_action('add_option_' . AGENTRY_OPTION, [Options::class, 'bumpCacheVersion']);
-        add_action('update_option_' . AGENTRY_OPTION, [Options::class, 'bumpCacheVersion']);
-        add_action('delete_option_' . AGENTRY_OPTION, [Options::class, 'bumpCacheVersion']);
+        add_action('add_option_' . MIRANTE_OPTION, [Options::class, 'bumpCacheVersion']);
+        add_action('update_option_' . MIRANTE_OPTION, [Options::class, 'bumpCacheVersion']);
+        add_action('delete_option_' . MIRANTE_OPTION, [Options::class, 'bumpCacheVersion']);
     }
 
     public static function onSavePost(int $postId): void
@@ -211,7 +211,7 @@ final class MarkdownEndpoint
                 status_header(404);
                 header('Content-Type: text/markdown; charset=utf-8');
                 header('Vary: Accept');
-                header('X-Agentry: 1');
+                header('X-Mirante: 1');
                 header('X-Robots-Tag: noindex', true);
                 header('Cache-Control: no-cache', true);
                 if (!Options::isHeadRequest()) {
@@ -237,7 +237,7 @@ final class MarkdownEndpoint
             status_header(304);
             header('Vary: Accept');
             header('ETag: ' . $etag);
-            header('X-Agentry: 1');
+            header('X-Mirante: 1');
             header('Cache-Control: ' . $cacheControl, true);
             if ($isAlternateUrl) {
                 header('X-Robots-Tag: noindex', true);
@@ -252,7 +252,7 @@ final class MarkdownEndpoint
         header('Content-Type: text/markdown; charset=utf-8');
         header('Vary: Accept');
         header('X-Markdown-Tokens: ' . $tokens);
-        header('X-Agentry: 1');
+        header('X-Mirante: 1');
         header('ETag: ' . $etag);
         header('Cache-Control: ' . $cacheControl, true);
         if ($isAlternateUrl) {
@@ -427,7 +427,7 @@ final class MarkdownEndpoint
             wp_reset_postdata();
         }
 
-        $filtered = apply_filters('agentry_post_html', $html, $post, $options);
+        $filtered = apply_filters('mirante_post_html', $html, $post, $options);
 
         return is_string($filtered) ? $filtered : $html;
     }
@@ -535,7 +535,7 @@ final class MarkdownEndpoint
         }
 
         $document = trim($document) . "\n";
-        $filtered = apply_filters('agentry_post_markdown', $document, $post, $options);
+        $filtered = apply_filters('mirante_post_markdown', $document, $post, $options);
 
         return is_string($filtered) ? $filtered : $document;
     }

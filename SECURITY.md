@@ -10,4 +10,4 @@
 
 Please do **not** report security vulnerabilities through public GitHub issues.
 
-Use [GitHub Private Vulnerability Reporting](https://github.com/HeyRenan/agentry/security/advisories/new) or contact the maintainer directly. You can expect an initial response within 48 hours.
+Use [GitHub Private Vulnerability Reporting](https://github.com/HeyRenan/mirante/security/advisories/new) or contact the maintainer directly. You can expect an initial response within 48 hours.

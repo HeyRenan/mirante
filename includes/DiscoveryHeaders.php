@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Agentry;
+namespace Mirante;
 
 if (!defined('ABSPATH')) {
     exit;

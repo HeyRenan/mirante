@@ -39,10 +39,10 @@ jobs:
           TAG_VER="${GITHUB_REF_NAME#v}"
           php -r '
           $tag = $argv[1];
-          $plugin = file_get_contents("agentry.php");
+          $plugin = file_get_contents("mirante.php");
           $readme = file_get_contents("readme.txt");
           preg_match("/^\s*\*\s*Version:\s*([^\s]+)/m", $plugin, $hdrVer);
-          preg_match("/define\(\x27AGENTRY_VERSION\x27,\s*\x27([^\x27]+)\x27\)/", $plugin, $constVer);
+          preg_match("/define\(\x27MIRANTE_VERSION\x27,\s*\x27([^\x27]+)\x27\)/", $plugin, $constVer);
           preg_match("/^Stable tag:\s*([^\s]+)/m", $readme, $stableVer);
           if (($hdrVer[1] ?? "") !== $tag || ($constVer[1] ?? "") !== $tag || ($stableVer[1] ?? "") !== $tag) {
               fwrite(STDERR, "Tag $tag does not match plugin versions.\n");
@@ -53,14 +53,14 @@ jobs:
 
       - name: Build release ZIP
         run: |
-          git archive --format=zip --prefix=agentry/ HEAD -o agentry.zip
-          unzip -l agentry.zip
-          ! unzip -l agentry.zip | grep -qE 'agentry/(\.github|\.wordpress-org|docs|tests)/'
+          git archive --format=zip --prefix=mirante/ HEAD -o mirante.zip
+          unzip -l mirante.zip
+          ! unzip -l mirante.zip | grep -qE 'mirante/(\.github|\.wordpress-org|docs|tests)/'
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$GITHUB_REF_NAME" agentry.zip \
-            --title "Agentry $GITHUB_REF_NAME" \
+          gh release create "$GITHUB_REF_NAME" mirante.zip \
+            --title "Mirante $GITHUB_REF_NAME" \
             --generate-notes

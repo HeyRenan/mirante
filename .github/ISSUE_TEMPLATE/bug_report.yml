@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a bug or compatibility issue in Agentry
+description: Report a bug or compatibility issue in Mirante
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -15,7 +15,7 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Go to Settings -> Agentry
+        1. Go to Settings -> Mirante
         2. Enable '...'
         3. Send Accept: text/markdown request or run Self-Test
     validations:

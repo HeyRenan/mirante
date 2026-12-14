@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [1.2.0] - 2026-12-09
 
 ### Changed
-- Renamed the plugin from "Site to Agents" to "Agentry". Slug, text domain, namespace, constants, option, transient and post meta prefixes, CSS classes, and the `X-Agentry` response header now use `agentry`.
+- Renamed the plugin from "Site to Agents" to "Mirante". Slug, text domain, namespace, constants, option, transient and post meta prefixes, CSS classes, and the `X-Mirante` response header now use `mirante`.
 
 ### Fixed
 - Markdown and `/llms.txt` transients are no longer read or written for logged-in requests, so user-specific shortcode or filter output cannot be served to anonymous visitors.

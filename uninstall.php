@@ -10,18 +10,18 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
     $cleanupSite = static function (): void {
         global $wpdb;
 
-        delete_option('agentry_settings');
-        delete_option('agentry_cache_version');
+        delete_option('mirante_settings');
+        delete_option('mirante_cache_version');
 
         if (function_exists('delete_post_meta_by_key')) {
-            delete_post_meta_by_key('_agentry_exclude');
+            delete_post_meta_by_key('_mirante_exclude');
         }
 
         if (isset($wpdb) && is_object($wpdb) && isset($wpdb->options)) {
-            $mdLike = $wpdb->esc_like('_transient_agentry_md_') . '%';
-            $mdTimeoutLike = $wpdb->esc_like('_transient_timeout_agentry_md_') . '%';
-            $llmsLike = $wpdb->esc_like('_transient_agentry_llms_') . '%';
-            $llmsTimeoutLike = $wpdb->esc_like('_transient_timeout_agentry_llms_') . '%';
+            $mdLike = $wpdb->esc_like('_transient_mirante_md_') . '%';
+            $mdTimeoutLike = $wpdb->esc_like('_transient_timeout_mirante_md_') . '%';
+            $llmsLike = $wpdb->esc_like('_transient_mirante_llms_') . '%';
+            $llmsTimeoutLike = $wpdb->esc_like('_transient_timeout_mirante_llms_') . '%';
 
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Uninstall cleanup of plugin transients.
             $wpdb->query(

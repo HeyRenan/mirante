@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Agentry;
+namespace Mirante;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -10,8 +10,8 @@ if (!defined('ABSPATH')) {
 
 final class SelfTest
 {
-    public const AJAX_ACTION = 'agentry_selftest';
-    public const NONCE_ACTION = 'agentry_selftest';
+    public const AJAX_ACTION = 'mirante_selftest';
+    public const NONCE_ACTION = 'mirante_selftest';
 
     public function register(): void
     {
@@ -21,7 +21,7 @@ final class SelfTest
     public function handleAjax(): void
     {
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => __('Permission denied.', 'agentry')], 403);
+            wp_send_json_error(['message' => __('Permission denied.', 'mirante')], 403);
         }
 
         check_ajax_referer(self::NONCE_ACTION, 'nonce');
@@ -93,7 +93,7 @@ final class SelfTest
     private static function evaluateHumanHtml(array $response): array
     {
         $id = 'human_html';
-        $label = __('Human visitors receive HTML', 'agentry');
+        $label = __('Human visitors receive HTML', 'mirante');
 
         if (!empty($response['error'])) {
             return [
@@ -101,7 +101,7 @@ final class SelfTest
                 'label'  => $label,
                 'status' => 'fail',
                 'detail' => (string) $response['error'],
-                'fix'    => __('Ensure the site can perform loopback HTTP requests to itself.', 'agentry'),
+                'fix'    => __('Ensure the site can perform loopback HTTP requests to itself.', 'mirante'),
             ];
         }
 
@@ -116,18 +116,18 @@ final class SelfTest
                 'label'  => $label,
                 'status' => 'fail',
                 /* translators: %d: HTTP status code. */
-                'detail' => sprintf(__('Homepage returned HTTP %d.', 'agentry'), $code),
-                'fix'    => __('Verify your homepage resolves cleanly with HTTP 200.', 'agentry'),
+                'detail' => sprintf(__('Homepage returned HTTP %d.', 'mirante'), $code),
+                'fix'    => __('Verify your homepage resolves cleanly with HTTP 200.', 'mirante'),
             ];
         }
 
-        if (str_contains($ct, 'text/markdown') || (!empty($headers['x-agentry']) && str_starts_with(ltrim($body), '---'))) {
+        if (str_contains($ct, 'text/markdown') || (!empty($headers['x-mirante']) && str_starts_with(ltrim($body), '---'))) {
             return [
                 'id'     => $id,
                 'label'  => $label,
                 'status' => 'fail',
-                'detail' => __('Cache poisoning detected: Accept: text/html received Markdown.', 'agentry'),
-                'fix'    => __('Your page cache is ignoring Vary: Accept. Disable content negotiation or split cache keys by Accept header in Nginx/Cloudflare/WP Rocket.', 'agentry'),
+                'detail' => __('Cache poisoning detected: Accept: text/html received Markdown.', 'mirante'),
+                'fix'    => __('Your page cache is ignoring Vary: Accept. Disable content negotiation or split cache keys by Accept header in Nginx/Cloudflare/WP Rocket.', 'mirante'),
             ];
         }
 
@@ -136,7 +136,7 @@ final class SelfTest
                 'id'     => $id,
                 'label'  => $label,
                 'status' => 'pass',
-                'detail' => __('HTTP 200 with text/html; no Markdown leak.', 'agentry'),
+                'detail' => __('HTTP 200 with text/html; no Markdown leak.', 'mirante'),
                 'fix'    => '',
             ];
         }
@@ -146,8 +146,8 @@ final class SelfTest
             'label'  => $label,
             'status' => 'warn',
             /* translators: %s: HTTP Content-Type header value. */
-            'detail' => sprintf(__('Unexpected Content-Type: %s', 'agentry'), $ct !== '' ? $ct : 'none'),
-            'fix'    => __('Check reverse proxy or CDN Content-Type headers.', 'agentry'),
+            'detail' => sprintf(__('Unexpected Content-Type: %s', 'mirante'), $ct !== '' ? $ct : 'none'),
+            'fix'    => __('Check reverse proxy or CDN Content-Type headers.', 'mirante'),
         ];
     }
 
@@ -159,15 +159,15 @@ final class SelfTest
     private static function evaluateMarkdownNegotiation(array $response, array $options): array
     {
         $id = 'markdown_negotiation';
-        $label = __('Agents receive Markdown (Accept: text/markdown)', 'agentry');
+        $label = __('Agents receive Markdown (Accept: text/markdown)', 'mirante');
 
         if (empty($options['enabled']) || empty($options['markdown_enabled']) || empty($options['negotiation_enabled'])) {
             return [
                 'id'     => $id,
                 'label'  => $label,
                 'status' => 'warn',
-                'detail' => __('HTTP Accept: text/markdown negotiation is disabled in settings.', 'agentry'),
-                'fix'    => __('Enable Markdown conversion and Accept negotiation to match Cloudflare Markdown for Agents.', 'agentry'),
+                'detail' => __('HTTP Accept: text/markdown negotiation is disabled in settings.', 'mirante'),
+                'fix'    => __('Enable Markdown conversion and Accept negotiation to match Cloudflare Markdown for Agents.', 'mirante'),
             ];
         }
 
@@ -177,7 +177,7 @@ final class SelfTest
                 'label'  => $label,
                 'status' => 'fail',
                 'detail' => (string) $response['error'],
-                'fix'    => __('Allow loopback requests on this server.', 'agentry'),
+                'fix'    => __('Allow loopback requests on this server.', 'mirante'),
             ];
         }
 
@@ -203,8 +203,8 @@ final class SelfTest
                     'label'  => $label,
                     'status' => 'warn',
                     /* translators: %s: comma-separated HTTP header names. */
-                    'detail' => sprintf(__('Markdown served, but a proxy or cache stripped %s.', 'agentry'), implode(', ', $missing)),
-                    'fix'    => __('Ensure your CDN or web server preserves Vary: Accept and Content-Signal headers.', 'agentry'),
+                    'detail' => sprintf(__('Markdown served, but a proxy or cache stripped %s.', 'mirante'), implode(', ', $missing)),
+                    'fix'    => __('Ensure your CDN or web server preserves Vary: Accept and Content-Signal headers.', 'mirante'),
                 ];
             }
 
@@ -213,7 +213,7 @@ final class SelfTest
                 'label'  => $label,
                 'status' => 'pass',
                 /* translators: %s: estimated token count. */
-                'detail' => sprintf(__('HTTP 200 text/markdown with Vary: Accept (~%s tokens).', 'agentry'), $tokens),
+                'detail' => sprintf(__('HTTP 200 text/markdown with Vary: Accept (~%s tokens).', 'mirante'), $tokens),
                 'fix'    => '',
             ];
         }
@@ -223,8 +223,8 @@ final class SelfTest
             'label'  => $label,
             'status' => 'fail',
             /* translators: 1: HTTP status code, 2: HTTP Content-Type header value. */
-            'detail' => sprintf(__('Expected text/markdown, got HTTP %1$d (%2$s).', 'agentry'), $code, $ct !== '' ? $ct : 'unknown'),
-            'fix'    => __('A static page cache (WP Rocket, LiteSpeed, Nginx FastCGI, Cloudflare APO) served cached HTML before PHP ran. Bypass cache when HTTP_ACCEPT contains text/markdown, or use .md fallback URLs.', 'agentry'),
+            'detail' => sprintf(__('Expected text/markdown, got HTTP %1$d (%2$s).', 'mirante'), $code, $ct !== '' ? $ct : 'unknown'),
+            'fix'    => __('A static page cache (WP Rocket, LiteSpeed, Nginx FastCGI, Cloudflare APO) served cached HTML before PHP ran. Bypass cache when HTTP_ACCEPT contains text/markdown, or use .md fallback URLs.', 'mirante'),
         ];
     }
 
@@ -236,15 +236,15 @@ final class SelfTest
     private static function evaluateMarkdownSuffix(array $response, array $options): array
     {
         $id = 'markdown_suffix';
-        $label = __('Fallback endpoint (?format=md / .md)', 'agentry');
+        $label = __('Fallback endpoint (?format=md / .md)', 'mirante');
 
         if (empty($options['enabled']) || empty($options['markdown_enabled']) || empty($options['suffix_enabled'])) {
             return [
                 'id'     => $id,
                 'label'  => $label,
                 'status' => 'warn',
-                'detail' => __('Fallback .md and ?format=md endpoints are disabled.', 'agentry'),
-                'fix'    => __('Enable URL fallbacks so agents that cannot customize Accept headers can still fetch Markdown.', 'agentry'),
+                'detail' => __('Fallback .md and ?format=md endpoints are disabled.', 'mirante'),
+                'fix'    => __('Enable URL fallbacks so agents that cannot customize Accept headers can still fetch Markdown.', 'mirante'),
             ];
         }
 
@@ -254,7 +254,7 @@ final class SelfTest
                 'label'  => $label,
                 'status' => 'fail',
                 'detail' => (string) $response['error'],
-                'fix'    => __('Allow loopback requests to test ?format=md.', 'agentry'),
+                'fix'    => __('Allow loopback requests to test ?format=md.', 'mirante'),
             ];
         }
 
@@ -267,7 +267,7 @@ final class SelfTest
                 'id'     => $id,
                 'label'  => $label,
                 'status' => 'pass',
-                'detail' => __('HTTP 200 text/markdown served cleanly on fallback URL.', 'agentry'),
+                'detail' => __('HTTP 200 text/markdown served cleanly on fallback URL.', 'mirante'),
                 'fix'    => '',
             ];
         }
@@ -277,8 +277,8 @@ final class SelfTest
             'label'  => $label,
             'status' => 'fail',
             /* translators: 1: HTTP status code, 2: HTTP Content-Type header value. */
-            'detail' => sprintf(__('Fallback returned HTTP %1$d (%2$s).', 'agentry'), $code, $ct !== '' ? $ct : 'unknown'),
-            'fix'    => __('Check rewrite rules or exclude ?format=md from static page caching.', 'agentry'),
+            'detail' => sprintf(__('Fallback returned HTTP %1$d (%2$s).', 'mirante'), $code, $ct !== '' ? $ct : 'unknown'),
+            'fix'    => __('Check rewrite rules or exclude ?format=md from static page caching.', 'mirante'),
         ];
     }
 
@@ -290,15 +290,15 @@ final class SelfTest
     private static function evaluateLlmsTxt(array $response, array $options): array
     {
         $id = 'llms_txt';
-        $label = __('/llms.txt index availability', 'agentry');
+        $label = __('/llms.txt index availability', 'mirante');
 
         if (empty($options['enabled']) || empty($options['llms_txt_enabled'])) {
             return [
                 'id'     => $id,
                 'label'  => $label,
                 'status' => 'warn',
-                'detail' => __('/llms.txt is disabled in settings.', 'agentry'),
-                'fix'    => __('Enable /llms.txt to provide agents with a curated index of your site.', 'agentry'),
+                'detail' => __('/llms.txt is disabled in settings.', 'mirante'),
+                'fix'    => __('Enable /llms.txt to provide agents with a curated index of your site.', 'mirante'),
             ];
         }
 
@@ -308,7 +308,7 @@ final class SelfTest
                 'label'  => $label,
                 'status' => 'fail',
                 'detail' => (string) $response['error'],
-                'fix'    => __('Allow loopback requests to /llms.txt.', 'agentry'),
+                'fix'    => __('Allow loopback requests to /llms.txt.', 'mirante'),
             ];
         }
 
@@ -317,13 +317,13 @@ final class SelfTest
         $ct = strtolower($headers['content-type'] ?? '');
 
         if ($code === 200 && (str_contains($ct, 'text/markdown') || str_contains($ct, 'text/plain'))) {
-            if (empty($headers['x-agentry'])) {
+            if (empty($headers['x-mirante'])) {
                 return [
                     'id'     => $id,
                     'label'  => $label,
                     'status' => 'warn',
-                    'detail' => __('/llms.txt is served by another plugin or a static file instead of Agentry.', 'agentry'),
-                    'fix'    => __('Disable /llms.txt in Agentry to keep the existing file (e.g., Yoast SEO), or remove the static /llms.txt file and disable the other plugin feature.', 'agentry'),
+                    'detail' => __('/llms.txt is served by another plugin or a static file instead of Mirante.', 'mirante'),
+                    'fix'    => __('Disable /llms.txt in Mirante to keep the existing file (e.g., Yoast SEO), or remove the static /llms.txt file and disable the other plugin feature.', 'mirante'),
                 ];
             }
 
@@ -331,7 +331,7 @@ final class SelfTest
                 'id'     => $id,
                 'label'  => $label,
                 'status' => 'pass',
-                'detail' => __('HTTP 200 text/markdown served at /llms.txt.', 'agentry'),
+                'detail' => __('HTTP 200 text/markdown served at /llms.txt.', 'mirante'),
                 'fix'    => '',
             ];
         }
@@ -341,8 +341,8 @@ final class SelfTest
             'label'  => $label,
             'status' => 'fail',
             /* translators: 1: HTTP status code, 2: HTTP Content-Type header value. */
-            'detail' => sprintf(__('/llms.txt returned HTTP %1$d (%2$s).', 'agentry'), $code, $ct !== '' ? $ct : 'unknown'),
-            'fix'    => __('Remove any static /llms.txt file or ensure web server passes /llms.txt through WordPress.', 'agentry'),
+            'detail' => sprintf(__('/llms.txt returned HTTP %1$d (%2$s).', 'mirante'), $code, $ct !== '' ? $ct : 'unknown'),
+            'fix'    => __('Remove any static /llms.txt file or ensure web server passes /llms.txt through WordPress.', 'mirante'),
         ];
     }
 

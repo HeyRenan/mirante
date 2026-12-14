@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Agentry;
+namespace Mirante;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -12,13 +12,13 @@ final class Options
 {
     public const SIGNAL_VALUES = ['yes', 'no'];
     public const EXCLUSION_META_KEYS = [
-        '_agentry_exclude',
+        '_mirante_exclude',
         '_yoast_wpseo_meta-robots-noindex',
         'rank_math_robots',
         '_seopress_robots_index',
         '_aioseo_robots_noindex',
     ];
-    private const ARCHIVE_VERSION_TRANSIENT = 'agentry_md_archive_ver';
+    private const ARCHIVE_VERSION_TRANSIENT = 'mirante_md_archive_ver';
 
     /**
      * Return default plugin options.
@@ -51,7 +51,7 @@ final class Options
             'discovery_headers'      => true,
         ];
 
-        $filtered = apply_filters('agentry_defaults', $base);
+        $filtered = apply_filters('mirante_defaults', $base);
 
         return is_array($filtered) ? array_merge($base, $filtered) : $base;
     }
@@ -63,9 +63,9 @@ final class Options
      */
     public static function get(): array
     {
-        $saved = get_option(AGENTRY_OPTION, null);
+        $saved = get_option(MIRANTE_OPTION, null);
         $options = (is_array($saved) && $saved !== []) ? self::sanitize($saved) : self::defaults();
-        $filtered = apply_filters('agentry_options', $options);
+        $filtered = apply_filters('mirante_options', $options);
 
         if (is_array($filtered) && $filtered !== $options) {
             return self::sanitize($filtered);
@@ -119,14 +119,14 @@ final class Options
      */
     public static function cacheVersion(): string
     {
-        $version = get_option(AGENTRY_CACHE_VERSION_OPTION, '1');
+        $version = get_option(MIRANTE_CACHE_VERSION_OPTION, '1');
 
         return is_scalar($version) && (string) $version !== '' ? (string) $version : '1';
     }
 
     public static function bumpCacheVersion(): void
     {
-        update_option(AGENTRY_CACHE_VERSION_OPTION, (string) time() . '-' . wp_rand(100, 999), true);
+        update_option(MIRANTE_CACHE_VERSION_OPTION, (string) time() . '-' . wp_rand(100, 999), true);
     }
 
     /**
@@ -139,7 +139,7 @@ final class Options
 
     public static function postCacheKey(int $postId): string
     {
-        return 'agentry_md_' . md5(self::cacheVersion() . '|post|' . $postId);
+        return 'mirante_md_' . md5(self::cacheVersion() . '|post|' . $postId);
     }
 
     public static function archiveCacheVersion(): string
@@ -168,12 +168,12 @@ final class Options
 
     public static function archiveCacheKey(string $path): string
     {
-        return 'agentry_md_' . md5(self::archiveCacheVersion() . '|archive|' . $path);
+        return 'mirante_md_' . md5(self::archiveCacheVersion() . '|archive|' . $path);
     }
 
     public static function llmsCacheKey(bool $isFull): string
     {
-        return 'agentry_llms_' . md5(self::cacheVersion() . ($isFull ? '|full' : '|index'));
+        return 'mirante_llms_' . md5(self::cacheVersion() . ($isFull ? '|full' : '|index'));
     }
 
     public static function invalidatePostCache(int $postId): void
@@ -254,7 +254,7 @@ final class Options
             return false;
         }
 
-        if (get_post_meta($postId, '_agentry_exclude', true) === '1') {
+        if (get_post_meta($postId, '_mirante_exclude', true) === '1') {
             return true;
         }
 

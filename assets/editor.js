@@ -1,5 +1,5 @@
 (() => {
-  const cfg = window.agentryEditor || null;
+  const cfg = window.miranteEditor || null;
   const pluginsApi = window.wp?.plugins;
   const editorApi = window.wp?.editor?.PluginDocumentSettingPanel
     ? window.wp.editor
@@ -112,7 +112,7 @@
     return ok;
   }
 
-  function AgentryDocumentPanel() {
+  function MiranteDocumentPanel() {
     const [copied, setCopied] = useState(false);
 
     const postState = useSelect((select) => {
@@ -130,7 +130,7 @@
 
     const { editPost } = useDispatch('core/editor');
     const labels = cfg.labels || {};
-    const excluded = postState.meta._agentry_exclude === '1';
+    const excluded = postState.meta._mirante_exclude === '1';
     const hasPassword = Boolean(postState.password);
     const isPublished = postState.status === 'publish';
 
@@ -173,27 +173,27 @@
     return el(
       PluginDocumentSettingPanel,
       {
-        name: 'agentry-panel',
-        title: labels.panelTitle || 'Agentry',
+        name: 'mirante-panel',
+        title: labels.panelTitle || 'Mirante',
         icon: brandIcon,
-        className: 'agentry-editor-panel',
+        className: 'mirante-editor-panel',
       },
       el(
         Fragment,
         null,
         el(
           'div',
-          { className: 'agentry-editor-status' },
+          { className: 'mirante-editor-status' },
           el(
             'span',
-            { className: 'agentry-editor-status__state' },
-            el('span', { className: `agentry-editor-dot is-${statusTone}`, 'aria-hidden': 'true' }),
+            { className: 'mirante-editor-status__state' },
+            el('span', { className: `mirante-editor-dot is-${statusTone}`, 'aria-hidden': 'true' }),
             el('span', null, statusText)
           ),
           tokens > 0 &&
             el(
               'span',
-              { className: 'agentry-editor-tokens' },
+              { className: 'mirante-editor-tokens' },
               `~${tokens} ${labels.tokensSuffix || 'tokens'}`
             )
         ),
@@ -206,7 +206,7 @@
             editPost({
               meta: {
                 ...postState.meta,
-                _agentry_exclude: next ? '1' : '',
+                _mirante_exclude: next ? '1' : '',
               },
             });
           },
@@ -214,11 +214,11 @@
         mdUrl &&
           el(
             'div',
-            { className: 'agentry-editor-actions' },
+            { className: 'mirante-editor-actions' },
             el(
               'a',
               {
-                className: 'agentry-editor-btn',
+                className: 'mirante-editor-btn',
                 href: mdUrl,
                 target: '_blank',
                 rel: 'noopener noreferrer',
@@ -229,7 +229,7 @@
               'button',
               {
                 type: 'button',
-                className: `agentry-editor-btn${copied ? ' is-copied' : ''}`,
+                className: `mirante-editor-btn${copied ? ' is-copied' : ''}`,
                 onClick: handleCopy,
               },
               copied ? labels.copied || 'Copied' : labels.copyUrl || 'Copy .md URL'
@@ -239,7 +239,7 @@
     );
   }
 
-  registerPlugin('agentry', {
-    render: AgentryDocumentPanel,
+  registerPlugin('mirante', {
+    render: MiranteDocumentPanel,
   });
 })();

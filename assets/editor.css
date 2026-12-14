@@ -1,4 +1,4 @@
-.agentry-editor-status {
+.mirante-editor-status {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -13,7 +13,7 @@
   color: #09090b;
 }
 
-.agentry-editor-status__state {
+.mirante-editor-status__state {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -22,7 +22,7 @@
   white-space: nowrap;
 }
 
-.agentry-editor-dot {
+.mirante-editor-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -30,15 +30,15 @@
   background: #a1a1aa;
 }
 
-.agentry-editor-dot.is-active {
+.mirante-editor-dot.is-active {
   background: #16a34a;
 }
 
-.agentry-editor-dot.is-warn {
+.mirante-editor-dot.is-warn {
   background: #d97706;
 }
 
-.agentry-editor-tokens {
+.mirante-editor-tokens {
   font-size: 11px;
   font-weight: 500;
   color: #52525b;
@@ -46,7 +46,7 @@
   white-space: nowrap;
 }
 
-.agentry-editor-actions {
+.mirante-editor-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -55,7 +55,7 @@
   border-top: 1px solid #f0f0f2;
 }
 
-.agentry-editor-btn {
+.mirante-editor-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -72,31 +72,31 @@
   cursor: pointer;
 }
 
-.agentry-editor-btn:hover,
-.agentry-editor-btn:focus-visible {
+.mirante-editor-btn:hover,
+.mirante-editor-btn:focus-visible {
   background: #f4f4f5;
   border-color: #a1a1aa;
   color: #09090b;
 }
 
-.agentry-editor-btn.is-copied {
+.mirante-editor-btn.is-copied {
   background: #f0fdf4;
   border-color: #bbf7d0;
   color: #15803d;
 }
 
-.agentry-editor-panel .components-panel__icon {
+.mirante-editor-panel .components-panel__icon {
   margin-left: 8px;
   display: inline-flex;
   align-items: center;
 }
 
 /* Classic Editor fallback */
-.agentry-meta-box {
+.mirante-meta-box {
   padding-top: 4px;
 }
 
-.agentry-meta-toggle {
+.mirante-meta-toggle {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -106,12 +106,12 @@
   color: #09090b;
 }
 
-.agentry-meta-toggle input {
+.mirante-meta-toggle input {
   margin-top: 2px;
   flex-shrink: 0;
 }
 
-.agentry-meta-toggle__help {
+.mirante-meta-toggle__help {
   display: block;
   margin-top: 2px;
   font-size: 11.5px;

@@ -1,6 +1,6 @@
-# Contributing to Agentry
+# Contributing to Mirante
 
-Thanks for helping improve Agentry!
+Thanks for helping improve Mirante!
 
 ## Principles
 
